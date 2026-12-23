@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Proposal Scorecard: Compare Two Agencies</title>
+<meta name="description" content="A free scorecard to compare two SEO proposals. Answer ten yes, partly or no questions and see where each proposal is weak.">
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:28px 18px;color:#1c1912;background:#fff}
+h1{font-size:32px;line-height:1.2}h2{margin-top:36px}
+fieldset{border:1px solid #d9d4c7;border-radius:12px;margin:0 0 14px;padding:14px 16px}
+legend{font-weight:600;padding:0 6px}
+.r{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+label{display:inline-flex;gap:8px;align-items:center}
+select{font:inherit;padding:5px 8px}
+.out{position:sticky;bottom:0;background:#1c1912;color:#fff;padding:14px 18px;border-radius:12px}
+p.w{margin:4px 0;color:#555}
+</style>
+</head>
+<body>
+<main>
+<h1>SEO proposal scorecard</h1>
+<p>Use this page to compare two SEO proposals. Score only what each company has put in writing. Nothing you choose here is saved or sent anywhere.</p>
+<form id="f"></form>
+<p class="out" id="o" aria-live="polite">Proposal A: 0 / 20 · Proposal B: 0 / 20</p>
+<h2>How to read the result</h2>
+<p>The total is a guide, not a verdict. A proposal with 16 points and no answer about ownership can be worse than one with 13 points and everything clear. Send each company the questions it scored 0 on, and compare the replies.</p>
+<h2>Three warning signs that no score can fix</h2>
+<ul>
+<li>A promise of first place on Google. Google says nobody can guarantee that.</li>
+<li>A fixed number of backlinks from websites the company will not name.</li>
+<li>Your website, domain or Google accounts registered in the agency's name.</li>
+</ul>
+<h2>What the price should depend on</h2>
+<p>Three things explain most differences: how many pages need work, how strong the competing websites are, and how much new content is needed. If a quote mentions none of them, ask how the figure was reached.</p>
+<p>Made by AIZIUM Systems, an agency that also sells SEO. Score our scope in the same way: <a href="https://aiziumsystems.com/services/seo-services-pakistan/">SEO services in Pakistan</a>.</p>
+</main>
+<script>
+const Q=[["Names the pages to be improved","Not just “on-page SEO”."],["Shows a problem found on your own site","Proof that someone looked."],["Lists the work for the first 30 days","With a clear finish."],["Explains where links or mentions come from","Named types of sites, not a number."],["Says who writes and checks content","Including facts."],["Covers Google Business Profile, or explains why not","Important for local businesses."],["Counts calls, forms and WhatsApp clicks","Not only rankings."],["Includes a sample report","Work done, results and next steps."],["States that you own all accounts and content","During and after the contract."],["Explains price, extra costs and how to stop","In one place."]];
+const f=document.getElementById("f"),o=document.getElementById("o");
+f.innerHTML=Q.map((q,i)=>`<fieldset><legend>${i+1}. ${q[0]}</legend><p class="w">${q[1]}</p><div class="r">${["A","B"].map(p=>`<label>Proposal ${p} <select data-p="${p}"><option value="0">No</option><option value="1">Partly</option><option value="2">Yes</option></select></label>`).join("")}</div></fieldset>`).join("");
+f.addEventListener("change",()=>{const t={A:0,B:0};f.querySelectorAll("select").forEach(s=>t[s.dataset.p]+=+s.value);o.textContent=`Proposal A: ${t.A} / 20 · Proposal B: ${t.B} / 20`});
+</script>
+</body>
+</html>
